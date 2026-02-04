@@ -17,21 +17,39 @@
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
+
+        /* Acrylic Blur Layer for the Chart */
+        .acrylic-overlay {
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            background: linear-gradient(to bottom, transparent, #050507 90%);
+        }
+
+        /* Chart Animation */
+        .chart-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawChart 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes drawChart {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .pulse-green {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { r: 3; opacity: 1; }
+            50% { r: 6; opacity: 0.5; }
+            100% { r: 3; opacity: 1; }
+        }
         
-        /* Custom scrollbar for webkit */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #050507; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b; 
-            border-radius: 0px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #334155; 
-        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050507; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; }
     </style>
 </head>
 <body class="bg-[#050507] text-slate-300 antialiased selection:bg-blue-500/30">
@@ -44,7 +62,6 @@
     <nav class="fixed top-0 w-full z-50 px-6 py-6">
         <div class="max-w-6xl mx-auto flex justify-between items-center glass rounded-sm px-8 py-4">
             <span class="text-slate-200 font-bold tracking-tight text-lg mono">NICOLAS UCHIMURA</span>
-            
             <div class="hidden md:flex space-x-10 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
                 <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
                 <a href="#projects" class="hover:text-white transition-colors">Systems</a>
@@ -53,25 +70,53 @@
         </div>
     </nav>
 
-    <section class="min-h-screen flex flex-col justify-center items-center px-6 text-center pt-20">
+    <section class="relative min-h-screen flex flex-col justify-center items-center px-6 text-center pt-20 overflow-hidden">
         
-        <div class="flex items-center gap-3 px-3 py-1.5 mb-8 border border-blue-900/50 bg-blue-500/5 rounded-sm backdrop-blur-md">
-            <span class="relative flex h-1.5 w-1.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-500"></span>
-            </span>
-            <span class="text-[10px] font-medium text-blue-400 mono tracking-widest uppercase">Open for Internship</span>
+        <div class="absolute inset-0 z-0 flex items-center justify-center opacity-40">
+            <div class="relative w-full max-w-5xl h-64">
+                <div class="absolute inset-0 acrylic-overlay z-10"></div>
+                
+                <svg viewBox="0 0 1000 200" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#22c55e" stop-opacity="0.3" />
+                            <stop offset="100%" stop-color="#22c55e" stop-opacity="0" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M0,180 Q150,170 300,140 T600,100 T900,40 L1000,30 L1000,200 L0,200 Z" 
+                          fill="url(#chartGradient)" />
+                    <path class="chart-path" 
+                          d="M0,180 Q150,170 300,140 T600,100 T900,40 L1000,30" 
+                          fill="none" 
+                          stroke="#22c55e" 
+                          stroke-width="2" 
+                          stroke-linecap="round" />
+                    <circle cx="1000" cy="30" r="4" fill="#22c55e" class="pulse-green">
+                        <animate attributeName="opacity" values="0;1" dur="0.5s" begin="2.2s" fill="freeze" />
+                    </circle>
+                </svg>
+            </div>
         </div>
 
-        <h2 class="text-slate-500 mono mb-6 text-xs tracking-[0.3em] uppercase">Informatics Engineering // UA.PT</h2>
-        <h1 class="text-5xl md:text-7xl font-bold text-white tracking-tight mb-8 leading-tight">
-            Systems <br/>
-            <span class="text-transparent bg-clip-text bg-gradient-to-b from-slate-200 to-slate-600">Scale.</span>
-        </h1>
-        <p class="max-w-xl mx-auto text-base text-slate-400 leading-relaxed font-light">
-            Focused on low-latency systems and algorithmic precision. Bridging the gap between 
-            <span class="text-blue-400/80 font-medium">Informatics Engineering</span> and <span class="text-blue-400/80 font-medium">Quantitative Finance</span>.
-        </p>
+        <div class="relative z-20">
+            <div class="flex items-center justify-center gap-3 px-3 py-1.5 mb-8 border border-blue-900/50 bg-blue-500/5 rounded-sm backdrop-blur-md inline-flex mx-auto">
+                <span class="relative flex h-1.5 w-1.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-500"></span>
+                </span>
+                <span class="text-[10px] font-medium text-blue-400 mono tracking-widest uppercase">Open for Internship</span>
+            </div>
+
+            <h2 class="text-slate-500 mono mb-6 text-xs tracking-[0.3em] uppercase">Informatics Engineering // UA.PT</h2>
+            <h1 class="text-5xl md:text-7xl font-bold text-white tracking-tight mb-8 leading-tight">
+                Systems <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-b from-slate-200 to-slate-600">Scale.</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-base text-slate-400 leading-relaxed font-light">
+                Focused on low-latency systems and algorithmic precision. Bridging the gap between 
+                <span class="text-blue-400/80 font-medium">Informatics Engineering</span> and <span class="text-blue-400/80 font-medium">Quantitative Finance</span>.
+            </p>
+        </div>
     </section>
 
     <section id="portfolio" class="py-24 max-w-5xl mx-auto px-6">
@@ -84,7 +129,6 @@
         </div>
 
         <div class="glass border border-white/10 rounded-sm overflow-hidden">
-            
             <div class="grid grid-cols-12 gap-4 px-6 py-3 bg-white/[0.02] border-b border-white/5 text-[10px] text-slate-500 mono uppercase tracking-wider font-semibold">
                 <div class="col-span-2">Ticker</div>
                 <div class="col-span-4 md:col-span-3">Asset Class</div>
@@ -115,6 +159,7 @@
                     </div>
                 </div>
             </div>
+            
             <div class="group grid grid-cols-12 gap-4 px-6 py-4 border-b border-white/5 hover:bg-white/[0.02] transition-colors items-center">  
                 <div class="col-span-2 text-blue-400 mono font-bold text-sm">$JAV</div>
                 <div class="col-span-4 md:col-span-3 text-slate-200 text-sm font-medium">Enterprise Backend</div>
@@ -138,7 +183,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
