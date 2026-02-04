@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>Nicolas Uchimura | Portfolio</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Sharp, clean glass effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050507; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b; 
+            border-radius: 0px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155; 
+        }
+    </style>
+</head>
+<body class="bg-[#050507] text-slate-300 antialiased selection:bg-blue-500/30">
+
+    <div class="fixed inset-0 overflow-hidden -z-10">
+        <div class="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] bg-blue-900/5 rounded-full blur-[150px]"></div>
+        <div class="absolute bottom-[10%] right-[10%] w-[30%] h-[30%] bg-blue-900/5 rounded-full blur-[150px]"></div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 px-6 py-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center glass rounded-sm px-8 py-4">
+            <span class="text-slate-200 font-bold tracking-tight text-lg mono">NICOLAS UCHIMURA</span>
+            
+            <div class="hidden md:flex space-x-10 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+                <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+                <a href="#projects" class="hover:text-white transition-colors">Systems</a>
+                <a href="#contact" class="text-blue-500">Terminal_</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center items-center px-6 text-center pt-20">
+        
+        <div class="flex items-center gap-3 px-3 py-1.5 mb-8 border border-blue-900/50 bg-blue-500/5 rounded-sm backdrop-blur-md">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-500"></span>
+            </span>
+            <span class="text-[10px] font-medium text-blue-400 mono tracking-widest uppercase">Open for Internship</span>
+        </div>
+
+        <h2 class="text-slate-500 mono mb-6 text-xs tracking-[0.3em] uppercase">Informatics Engineering // UA.PT</h2>
+        <h1 class="text-5xl md:text-7xl font-bold text-white tracking-tight mb-8 leading-tight">
+            Systems <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-b from-slate-200 to-slate-600">Scale.</span>
+        </h1>
+        <p class="max-w-xl mx-auto text-base text-slate-400 leading-relaxed font-light">
+            Focused on low-latency systems and algorithmic precision. Bridging the gap between 
+            <span class="text-blue-400/80 font-medium">Informatics Engineering</span> and <span class="text-blue-400/80 font-medium">Quantitative Finance</span>.
+        </p>
+    </section>
+
+    <section id="portfolio" class="py-24 max-w-5xl mx-auto px-6">
+        <div class="flex items-end justify-between mb-8">
+            <h2 class="text-xl text-white font-bold tracking-tight flex items-center gap-3">
+                <span class="text-blue-500 mono text-sm">01 //</span> 
+                TECHNICAL HOLDINGS
+            </h2>
+            <span class="text-[10px] text-slate-600 mono uppercase tracking-widest hidden md:block">Ref: Q1 2026</span>
+        </div>
+
+        <div class="glass border border-white/10 rounded-sm overflow-hidden">
+            
+            <div class="grid grid-cols-12 gap-4 px-6 py-3 bg-white/[0.02] border-b border-white/5 text-[10px] text-slate-500 mono uppercase tracking-wider font-semibold">
+                <div class="col-span-2">Ticker</div>
+                <div class="col-span-4 md:col-span-3">Asset Class</div>
+                <div class="col-span-3 md:col-span-4 hidden md:block">Strategy / Utility</div>
+                <div class="col-span-6 md:col-span-3 text-right">Allocation (Focus)</div>
+            </div>
+
+            <div class="group grid grid-cols-12 gap-4 px-6 py-4 border-b border-white/5 hover:bg-white/[0.02] transition-colors items-center">
+                <div class="col-span-2 text-blue-400 mono font-bold text-sm">$CPP / $C</div>
+                <div class="col-span-4 md:col-span-3 text-slate-200 text-sm font-medium">Core / Low Latency</div>
+                <div class="col-span-3 md:col-span-4 text-xs text-slate-500 hidden md:block mono">Memory mgmt, STL, Pointers</div>
+                <div class="col-span-6 md:col-span-3 flex items-center justify-end gap-3">
+                    <span class="text-[10px] mono text-slate-400">45%</span>
+                    <div class="w-24 h-1 bg-white/5 rounded-sm overflow-hidden">
+                        <div class="h-full bg-blue-600 w-[45%]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group grid grid-cols-12 gap-4 px-6 py-4 border-b border-white/5 hover:bg-white/[0.02] transition-colors items-center">
+                <div class="col-span-2 text-blue-400 mono font-bold text-sm">$PYT</div>
+                <div class="col-span-4 md:col-span-3 text-slate-200 text-sm font-medium">Quant Analysis</div>
+                <div class="col-span-3 md:col-span-4 text-xs text-slate-500 hidden md:block mono">Pandas, NumPy, Backtesting</div>
+                <div class="col-span-6 md:col-span-3 flex items-center justify-end gap-3">
+                    <span class="text-[10px] mono text-slate-400">30%</span>
+                    <div class="w-24 h-1 bg-white/5 rounded-sm overflow-hidden">
+                        <div class="h-full bg-blue-600/70 w-[30%]"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="group grid grid-cols-12 gap-4 px-6 py-4 border-b border-white/5 hover:bg-white/[0.02] transition-colors items-center">  
+                <div class="col-span-2 text-blue-400 mono font-bold text-sm">$JAV</div>
+                <div class="col-span-4 md:col-span-3 text-slate-200 text-sm font-medium">Enterprise Backend</div>
+                <div class="col-span-3 md:col-span-4 text-xs text-slate-500 hidden md:block mono">OOP, Scalability, JVM</div>
+                <div class="col-span-6 md:col-span-3 flex items-center justify-end gap-3">
+                    <span class="text-[10px] mono text-slate-400">15%</span>
+                    <div class="w-24 h-1 bg-white/5 rounded-sm overflow-hidden">
+                        <div class="h-full bg-blue-600/30 w-[15%]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group grid grid-cols-12 gap-4 px-6 py-4 hover:bg-white/[0.02] transition-colors items-center">
+                <div class="col-span-2 text-blue-400 mono font-bold text-sm">$NET</div>
+                <div class="col-span-4 md:col-span-3 text-slate-200 text-sm font-medium">Infrastructure</div>
+                <div class="col-span-3 md:col-span-4 text-xs text-slate-500 hidden md:block mono">Topology, Routing, TCP/UDP</div>
+                <div class="col-span-6 md:col-span-3 flex items-center justify-end gap-3">
+                    <span class="text-[10px] mono text-slate-400">10%</span>
+                    <div class="w-24 h-1 bg-white/5 rounded-sm overflow-hidden">
+                        <div class="h-full bg-blue-600/50 w-[10%]"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 max-w-5xl mx-auto px-6">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <h2 class="text-xl text-white font-bold tracking-tight flex items-center gap-3">
+                    <span class="text-blue-500 mono text-sm">02 //</span> 
+                    PROJECTS
+                </h2>
+            </div>
+            <p class="text-slate-500 mono text-[10px] uppercase tracking-widest hidden md:block">Academic Research & Implementation</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass p-8 rounded-sm h-full flex flex-col hover:border-blue-500/30 transition-colors duration-300">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="text-blue-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <span class="mono text-[10px] text-slate-500 uppercase tracking-widest">Efficiency Research</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">Algorithm Optimization Engine</h3>
+                <p class="text-slate-400 text-sm flex-grow leading-relaxed font-light">Implementing complex data structures in C++ to achieve minimal time complexity—essential for order book execution and market data processing.</p>
+                <div class="mt-8 flex gap-2">
+                    <span class="text-[10px] mono bg-white/5 px-2 py-1 rounded-sm border border-white/10 uppercase text-blue-300/80">C++</span>
+                    <span class="text-[10px] mono bg-white/5 px-2 py-1 rounded-sm border border-white/10 uppercase text-blue-300/80">HPC</span>
+                </div>
+            </div>
+
+            <div class="glass p-8 rounded-sm h-full flex flex-col hover:border-blue-500/30 transition-colors duration-300">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="text-blue-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <span class="mono text-[10px] text-slate-500 uppercase tracking-widest">Network Logic</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">GNS3 Infrastructure Simulation</h3>
+                <p class="text-slate-400 text-sm flex-grow leading-relaxed font-light">Designing resilient network topologies for data integrity and low-latency communication between distributed trading nodes.</p>
+                <div class="mt-8 flex gap-2">
+                    <span class="text-[10px] mono bg-white/5 px-2 py-1 rounded-sm border border-white/10 uppercase text-blue-300/80">Networking</span>
+                    <span class="text-[10px] mono bg-white/5 px-2 py-1 rounded-sm border border-white/10 uppercase text-blue-300/80">Linux</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 max-w-4xl mx-auto px-6">
+        <div class="w-full rounded-sm overflow-hidden shadow-2xl border border-white/10 glass">
+            <div class="bg-white/5 px-4 py-2 flex items-center justify-between">
+                <div class="flex space-x-2">
+                    <div class="w-2.5 h-2.5 bg-[#ff5f56] rounded-full shadow-sm"></div>
+                    <div class="w-2.5 h-2.5 bg-[#ffbd2e] rounded-full shadow-sm"></div>
+                    <div class="w-2.5 h-2.5 bg-[#27c93f] rounded-full shadow-sm"></div>
+                </div>
+                <span class="text-[10px] text-slate-600 mono font-medium">Terminal - nicolasruch</span>
+                <div class="w-10"></div>
+            </div>
+            <div class="p-8 md:p-10 mono text-sm">
+                <div class="flex flex-wrap items-center">
+                    <span class="text-green-500">nicolasruch@dev</span>
+                    <span class="text-slate-400 mx-1">:</span>
+                    <span class="text-blue-500">~</span>
+                    <span class="text-slate-400 ml-2">$ cat contact.txt</span>
+                </div>
+                
+                <div class="mt-6 space-y-4 text-slate-300">
+                    <div class="flex">
+                        <span class="text-blue-500/80 w-24 shrink-0 font-bold uppercase text-[10px] pt-1 tracking-wider">Email</span>
+                        <span class="hover:text-white transition-colors cursor-pointer">nicolasruchimura@gmail.com</span>
+                    </div>
+                    <div class="flex">
+                        <span class="text-blue-500/80 w-24 shrink-0 font-bold uppercase text-[10px] pt-1 tracking-wider">LinkedIn</span>
+                        <a href="https://www.linkedin.com/in/nicolas-uchimura/" class="hover:text-white transition-colors underline decoration-slate-600 underline-offset-4">in/nicolasuchimura</a>
+                    </div>
+                    <div class="flex">
+                        <span class="text-blue-500/80 w-24 shrink-0 font-bold uppercase text-[10px] pt-1 tracking-wider">GitHub</span>
+                        <a href="https://github.com/nicolasruchimura2" class="hover:text-white transition-colors underline decoration-slate-600 underline-offset-4">nicolasruchimura2</a>
+                    </div>
+                    <div class="flex">
+                        <span class="text-blue-500/80 w-24 shrink-0 font-bold uppercase text-[10px] pt-1 tracking-wider">Base</span>
+                        <span>Aveiro, Portugal</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex items-center animate-pulse">
+                    <span class="text-green-500">nicolasruch@dev</span>
+                    <span class="text-slate-400 mx-1">:</span>
+                    <span class="text-blue-500">~</span>
+                    <span class="text-slate-400 ml-2">$</span>
+                    <div class="w-2 h-4 bg-slate-400 ml-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center border-t border-white/5">
+        <p class="text-[10px] text-slate-700 mono uppercase tracking-[0.5em]">
+            Built by Nicolas Uchimura &bull; &copy; 2026
+        </p>
+    </footer>
+
+</body>
+</html>
